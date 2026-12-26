@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Afzal — Motion, web &amp; sound</title>
+<meta name="description" content="Ahmed Afzal is an independent motion designer and creative developer in Pakistan. Short video edits, animation, interactive websites and sound design.">
+<meta name="theme-color" content="#090909">
+<meta property="og:title" content="Ahmed Afzal — Motion, web &amp; sound">
+<meta property="og:description" content="Explore my interactive profile. Get in touch to discuss a video, animation or website.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/media/cover.jpg">
+<link rel="icon" href="./aa.svg" type="image/svg+xml">
+<link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+</head>
+<body id="top">
+<a class="skip" href="#services">Skip to services</a>
+<header class="wrap">
+<a class="monogram" href="#top" aria-label="Ahmed Afzal home"><img src="aa.svg" width="62" height="34" alt=""></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="sound" aria-label="Background music" aria-pressed="false" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+ <div class="nebula" aria-hidden="true"></div>
+ <canvas id="field" aria-hidden="true"></canvas>
+ <div class="intro wrap">
+  <h1 id="name"><span class="line"><b>Ahmed</b></span><span class="line"><b>Afzal<span>.</span></b></span></h1>
+  <p>Creative developer &amp; motion designer<br>working across web, film and sound.</p>
+  <a href="#contact" class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span>Get in touch</a>
+ </div>
+ <div class="art-control">
+  <span class="hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 10.7V8a6 6 0 0 1 12 0v8a6 6 0 0 1-12 0zM12 6v4" stroke-linecap="round"/></svg><em>Drag to explore</em></span>
+  <button id="shape" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="7" r="3.3"/><path d="M13.5 4h6v6h-6zM7 13l4.5 7h-9zM16.5 12.5l4.5 4.3-4.5 4.3-4.3-4.3z"/></svg>Change shape</button>
+  <button id="motion" aria-label="Pause animations" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.7v14H6.5zM14 5h3.7v14H14z"/></svg></button>
+ </div>
+</section>
+<section class="wrap services" id="services">
+ <h2>What I do<span>.</span></h2>
+ <div class="split">
+  <div class="instrument" aria-hidden="true"><canvas id="sculpture"></canvas></div>
+  <div id="choices">
+   <article><h3><button aria-expanded="true" aria-controls="film"><small>01</small>Motion &amp; editing<i></i></button></h3>
+   <p id="film">I cut short videos for social feeds and animate products in 3D. A few clear photos are enough to start a sketch.</p></article>
+   <article><h3><button aria-expanded="false" aria-controls="web"><small>02</small>Web design<i></i></button></h3>
+   <p id="web" hidden>I design and build mobile-friendly pages with interactive details, from a product you can turn in your hand to a one-tap WhatsApp enquiry.</p></article>
+   <article><h3><button aria-expanded="false" aria-controls="audio"><small>03</small>Music &amp; sound<i></i></button></h3>
+   <p id="audio" hidden>I time cuts to music, clean up dialogue and add small sounds that make the action feel real. Turn on the sound above to hear this page move.</p></article>
+  </div>
+ </div>
+</section>
+<section class="wrap bio" id="about"><h2>About me<span>.</span></h2><div>
+<p>I’m Ahmed Afzal, an independent designer and developer based in Pakistan.</p>
+<p>I like to start with a question. What should someone notice in the first three seconds? That answer guides everything from the opening shot to the first screen of a website.</p>
+<p>Send a photo, a clip or a link and tell me who you want to reach. I’ll sketch a direction for free so you can decide if it fits.</p>
+</div></section>
+</main>
+<footer id="contact" class="wrap">
+ <div class="end"><h2>Let’s talk<span>.</span></h2><svg class="pinwheel" viewBox="-100 -100 200 200" aria-hidden="true"><g id="petals"></g></svg></div>
+ <div class="contact-items">
+ <a href="mailto:ahmedeafzal645@gmail.com"><span>Email ↗</span>ahmedeafzal645@gmail.com</a>
+ <a href="https://wa.me/923460645972" target="_blank" rel="noopener noreferrer"><span>WhatsApp ↗</span>+92 346 0645972</a>
+ </div>
+ <div class="foot"><small>© 2026 Ahmed Afzal</small><a href="#top">Back to top ↑</a></div>
+</footer>
+<audio id="score" src="media/drift.mp3" preload="none" loop></audio>
+<p id="status" role="status"></p>
+<script src="main.js" defer></script><script type="module" src="swarm.js"></script>
+</body></html>
