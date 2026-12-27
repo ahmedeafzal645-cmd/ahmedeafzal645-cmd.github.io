@@ -19,7 +19,8 @@
 <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./media/hero.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="./site.css?v=27">
-<script type="module" src="./main.js?v=27"></script>
+<link rel="stylesheet" href="./motion.css?v=31">
+<script type="module" src="./main.js?v=31"></script>
 <noscript><style>.sound,.herobase,.samples,.player,#menu,.studio,.copy{display:none!important}.services-grid{display:block} .detail{display:block}</style></noscript>
 </head>
 <body id="top">
@@ -41,6 +42,9 @@
  </div>
 </header>
 <main>
+ <div class="opening">
+  <div class="atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
  <section class="hero wrap" aria-labelledby="name">
   <div class="id-block">
    <div class="available tag"><i></i>Available for work</div>
@@ -67,7 +71,12 @@
    </div>
   </div>
  </section>
+ </div>
  <section id="services" class="paper">
+  <div class="spool" aria-hidden="true"><div class="reel"><div>
+   <span>Motion design</span><svg><use href="#star"/></svg><em>Web design</em><svg><use href="#star"/></svg><span>Sound design</span><svg><use href="#star"/></svg>
+  </div></div></div>
+  <canvas class="print" aria-hidden="true"></canvas>
   <div class="wrap section">
    <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Services</div>
    <div class="headline"><h2>What I do<span>.</span></h2><p>Try your name in motion or choose another service to explore.</p></div>
@@ -115,9 +124,12 @@
   </div>
  </section>
  <section id="studio" class="studio" aria-labelledby="stitle">
-  <div class="section wrap studio-top">
+  <div class="studio-sky">
+   <canvas class="spectrum" aria-hidden="true"></canvas>
+   <div class="section wrap studio-top">
    <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Playground</div>
    <div class="headline"><h2 id="stitle">Mix the light<span>.</span></h2><p>Play the track and switch between three worlds. Move the sliders to change what you see and hear.</p></div>
+  </div>
   </div>
   <div class="player">
    <div class="cinema">
@@ -147,6 +159,8 @@
    </div>
   </div>
  </section>
+ <div class="process">
+  <canvas class="weave" aria-hidden="true"></canvas>
  <section id="about" class="wrap section">
   <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>About me</div>
   <div class="bio"><h2>I’m Ahmed<span>.</span></h2><p>I work with small businesses in Pakistan. My favourite place to start is the part of your work people rarely see. A press coming down on a box. The first stitch in a shirt. That’s often the shot that makes someone stop scrolling.</p></div>
@@ -156,8 +170,10 @@
    <article><div class="diagram"><svg viewBox="0 0 92 76" id="loop"></svg></div><h3>Agree on the details.</h3><p>We’ll confirm the price, timing and files you’ll get before I start the full piece.</p></article>
   </div>
  </section>
+ </div>
 </main>
 <footer id="contact">
+ <canvas class="ripples" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Contact</div>
   <div class="contact-lead"><h2>Let’s make<br>something.</h2><a href="https://wa.me/923460645972" class="round-start" data-brief="0" aria-label="Start a project"><svg class="icon"><use href="#ne"/></svg></a></div>

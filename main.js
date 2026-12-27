@@ -1,7 +1,8 @@
+import { mountMotion } from './motion.js?v=31';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const score = $('#score'), motion = $('#motion'), field = $('#field'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-let paused=calm.matches, hero, lab, scene, form=0, service=0, toastTimer;
+let effects, paused=calm.matches, hero, lab, scene, form=0, service=0, toastTimer;
 function notify(message){
  $('#status').textContent=message;
  clearTimeout(toastTimer);
@@ -17,7 +18,7 @@ function setMotion(next){
   button.setAttribute('aria-label',paused?'Play animations':'Pause animations');
   setIcon(button,paused?'play':'pause');
  }
- for(const app of [hero,lab,scene])app?.setPaused(paused);
+ for(const app of [hero,lab,scene,effects])app?.setPaused(paused);
  if(lab)select(service);
 }
 setMotion(paused);
@@ -28,6 +29,7 @@ function showForm(i){
  $('#number').textContent='0'+(form+1);
  $('#form').textContent=['Helix','Orbit','Bloom'][form];
  hero?.setMode(form);
+ effects?.form(form);
  if(!$('.art').classList.contains('live'))showStill();
 }
 function showStill(){
@@ -83,6 +85,7 @@ brand.oninput=personalize;
 brand.onkeydown=e=>{if(e.key==='Enter')brand.blur()};
 choices.forEach((btn,i)=>btn.onclick=()=>{
  if(i===service)return;
+ effects?.study(i);
  select(i);
  if(innerWidth<=850){
   const figure=$('.samples');
@@ -219,6 +222,7 @@ score.onpause=score.onplay=playing;
 const player=$('.player'),expand=$('#expand');
 function full(on){
  player.classList.toggle('big',on);
+ effects?.fullscreen(on);
  expand.setAttribute('aria-pressed',String(on));
  expand.setAttribute('aria-label',on?'Exit expanded view':'Expand visual');
  expand.querySelector('path').setAttribute('d',on?'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5':'M4 9V4h5M15 4h5v5m0 6v5h-5m-6 0H4v-5');
@@ -234,6 +238,7 @@ document.addEventListener('keydown',event=>{
 const worlds=['Eclipse','Gravity','Flux'];
 let world=0;
 function look(next){
+ effects?.transition(scene, next>world);
  world=(next+worlds.length)%worlds.length;
  const cinema=$('.cinema');
  cinema.dataset.world=world;
@@ -245,21 +250,11 @@ $('#following').onclick=()=>look(world+1);
 const preload=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return;
  preload.disconnect();
- if(canRender)import('./drift.js').then(({mountDrift})=>{
+ if(canRender)import('./drift.js?v=31').then(({mountDrift})=>{
   scene=mountDrift($('#horizon'),{paused,pulse});
   scene.setWorld?.(world);
   mix();
  }).catch(()=>$('#horizon').hidden=true);
 },{rootMargin:'400px'});
 preload.observe(player);
-// Short, single-pass reveals. All content stays visible if animation is disabled.
-if(!paused && Element.prototype.animate){
- const reveal=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-   const el=entry.target;
-   reveal.unobserve(el);
-   if(!paused)el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:670,easing:'cubic-bezier(.18,.78,.22,1)'});
-  }
- },{threshold:.08});
- all('.headline,.services-grid,.bio,.steps article,.contact-lead').forEach(el=>reveal.observe(el));
-}
+effects=mountMotion({pulse,paused});

@@ -200,11 +200,16 @@ export function mountDrift(canvas,{paused,pulse}){
  document.addEventListener('visibilitychange',()=>{start=0;request()});
  resize();
  return {
+  capture(ctx){
+   if(lost)return false;
+   draw();
+   ctx.drawImage(canvas,0,0,ctx.canvas.width,ctx.canvas.height);
+   return true;
+  },
   setWorld(id){
    if(sheet.material===worlds[id])return;
    sheet.material=worlds[id];
    draw();
-   if(!paused&&canvas.animate)canvas.animate([{filter:'brightness(.35)'},{filter:'brightness(1)'}],{duration:540,easing:'ease-out'});
   },
   setPaused(value){paused=value;start=0;request()},
   setMix(b,t,e){uniforms.bass.value=b;uniforms.tone.value=t;uniforms.echo.value=e;if(paused)draw()}
