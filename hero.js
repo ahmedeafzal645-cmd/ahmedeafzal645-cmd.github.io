@@ -14,7 +14,7 @@ const fullProfile = [
   [.31,.974,.58,.25],[.31,.90,.30,0],[.31,.72,.11,0],[.31,0,.08,0]
 ];
 
-function makeRotor(segments) {
+export function makeRotor(segments) {
   // Drop intermediate bevels for software or very slow renderers.
   const profile = segments===44 ? fullProfile : fullProfile.filter((_,j)=>![1,2,10,11].includes(j));
   const total = BLADES * segments * profile.length;

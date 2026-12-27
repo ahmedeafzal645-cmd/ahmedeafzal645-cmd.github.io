@@ -2,7 +2,7 @@ import { mountMotion } from './motion.js?v=31';
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const score = $('#score'), motion = $('#motion'), field = $('#field'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-let effects, paused=calm.matches, hero, lab, scene, form=0, service=0, toastTimer;
+let effects, garden, paused=calm.matches, hero, lab, scene, form=0, service=0, toastTimer;
 function notify(message){
  $('#status').textContent=message;
  clearTimeout(toastTimer);
@@ -14,15 +14,15 @@ function setIcon(node,name){
 function setMotion(next){
  paused=next;
  document.documentElement.classList.toggle('frozen', paused);
- for(const button of [motion,$('#freeze')]){
+ for(const button of [motion,$('#freeze'),$('#still')]){
   button.setAttribute('aria-label',paused?'Play animations':'Pause animations');
   setIcon(button,paused?'play':'pause');
  }
- for(const app of [hero,lab,scene,effects])app?.setPaused(paused);
+ for(const app of [hero,lab,scene,effects,garden])app?.setPaused(paused);
  if(lab)select(service);
 }
 setMotion(paused);
-motion.onclick=$('#freeze').onclick=()=>setMotion(!paused);
+motion.onclick=$('#still').onclick=$('#freeze').onclick=()=>setMotion(!paused);
 calm.addEventListener('change',()=>setMotion(calm.matches));
 function showForm(i){
  form=(i+3)%3;
@@ -46,7 +46,7 @@ field.addEventListener('webglcontextlost',()=>live(false));
 field.addEventListener('webglcontextrestored',()=>live(true));
 const canRender = !!window.WebGL2RenderingContext && !!field.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
 if(canRender){
- import('./hero.js').then(({mountHero})=>{
+ import('./hero.js?v=32').then(({mountHero})=>{
   hero=mountHero(field,{paused,getPulse:pulse});
   if(hero){hero.setMode(form);live(true)}
  }).catch(()=>live(false));
@@ -139,7 +139,7 @@ const peaks=[0.189, 0.149, 0.081, 0.069, 0.172, 0.172, 0.108, 0.04, 0.255, 0.157
 
 let ctx,analyser,data,source,bass,tone,feedback,send,delay,output;
 const controls=all('.mix input');
-score.volume=.7;
+score.volume=.42;
 function startEngine(){
  if(ctx)return;
  const Context=window.AudioContext||window.webkitAudioContext;
@@ -204,7 +204,15 @@ seek.oninput=()=>{
  trackTime();
 };
 score.ontimeupdate=trackTime;
+const quiet=$('#quiet');
+function showQuiet(){
+ quiet.hidden=score.paused||$('.sound').getBoundingClientRect().bottom>0||$('.player').classList.contains('big')||
+  ($('#listen').getBoundingClientRect().top>0&&$('#listen').getBoundingClientRect().bottom<innerHeight);
+}
+const soundObserver=new IntersectionObserver(showQuiet,{threshold:[0,1]});
+soundObserver.observe($('.sound'));soundObserver.observe($('#listen'));
 function playing(){
+ showQuiet();
  const on=!score.paused;
  all('[data-audio]').forEach(button=>button.setAttribute('aria-pressed',String(on)));
  $('.sound span:last-child').textContent=on?'Sound on':'Sound off';
@@ -212,21 +220,44 @@ function playing(){
  setIcon($('#listen'),on?'pause':'play');
  $('.film-bar').classList.toggle('on',on);
 }
-function play(){
- if(!score.paused){score.pause();return}
+// Request native playback before connecting the mixer. Some browsers allow
+// the media element to autoplay while keeping Web Audio suspended until input.
+let autoPending=true;
+function enableMixer(){
  try{startEngine();ctx?.resume().catch(()=>{});}catch{notify('Audio effects are unavailable in this browser.')}
+}
+function play(){
+ autoPending=false;
+ if(!score.paused){score.pause();return}
+ enableMixer();
  score.play().catch(e=>{if(e.name!=='AbortError')notify('Playback couldn’t start. Tap play to try again.')});
 }
 all('[data-audio]').forEach(button=>button.onclick=play);
 score.onpause=score.onplay=playing;
+score.addEventListener('playing',()=>{autoPending=false;playing()});
+function unlock(e){
+ if(!e.isTrusted||e.target.closest?.('[data-audio]')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.type==='keydown'&&['Escape','Shift','Tab','Control','Alt','Meta'].includes(e.key))return;
+ if(!score.paused||autoPending){
+  enableMixer();
+  if(score.paused&&autoPending)score.play().catch(()=>{});
+ }
+ if(!autoPending||!score.paused){
+  for(const name of gestures)document.removeEventListener(name,unlock,true);
+ }
+}
+const gestures=['click','keydown','pointerup'];
+for(const name of gestures)document.addEventListener(name,unlock,true);
+score.play().catch(()=>{if(score.paused)playing()});
 const player=$('.player'),expand=$('#expand');
 function full(on){
  player.classList.toggle('big',on);
  effects?.fullscreen(on);
+ garden?.fullscreen(on);showQuiet();
  expand.setAttribute('aria-pressed',String(on));
  expand.setAttribute('aria-label',on?'Exit expanded view':'Expand visual');
  expand.querySelector('path').setAttribute('d',on?'M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5':'M4 9V4h5M15 4h5v5m0 6v5h-5m-6 0H4v-5');
- for(const el of all('header,.hero,#services,.studio-top,#about,footer,.skip'))el.inert=on;
+ for(const el of all('header,.hero,#services,.studio-top,#garden,#about,footer,.skip'))el.inert=on;
  if(!on)requestAnimationFrame(()=>expand.focus({preventScroll:true}));
 }
 expand.onclick=()=>full(!player.classList.contains('big'));
@@ -258,3 +289,12 @@ const preload=new IntersectionObserver(([entry])=>{
 },{rootMargin:'400px'});
 preload.observe(player);
 effects=mountMotion({pulse,paused});
+
+const gardenPreload=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return;
+ gardenPreload.disconnect();
+ import('./garden.js?v=32').then(({mountGarden})=>{
+  garden=mountGarden($('#dust'),{pulse,paused,canRender,expanded:player.classList.contains('big')});
+ }).catch(error=>{console.error(error);$('#garden').hidden=true});
+},{rootMargin:'640px'});
+gardenPreload.observe($('#garden'));

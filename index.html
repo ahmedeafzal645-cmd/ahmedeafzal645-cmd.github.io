@@ -20,8 +20,9 @@
 <link rel="preload" href="./media/hero.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="./site.css?v=27">
 <link rel="stylesheet" href="./motion.css?v=31">
-<script type="module" src="./main.js?v=31"></script>
-<noscript><style>.sound,.herobase,.samples,.player,#menu,.studio,.copy{display:none!important}.services-grid{display:block} .detail{display:block}</style></noscript>
+<link rel="stylesheet" href="./garden.css?v=32">
+<script type="module" src="./main.js?v=32"></script>
+<noscript><style>.garden,.sound,.herobase,.samples,.player,#menu,.studio,.copy{display:none!important}.services-grid{display:block} .detail{display:block}</style></noscript>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +36,7 @@
 <a class="skip" href="#services">Skip to services</a>
 <header class="wrap topbar">
  <a class="mark" href="#top" aria-label="Ahmed Afzal home"><img src="aa.svg" width="75" height="39" alt=""></a>
- <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#studio">Playground</a><a href="#about">About</a><a href="#contact">Contact<svg class="icon"><use href="#ne"/></svg></a></nav>
+ <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#studio">Playground</a><a href="#garden">Particles</a><a href="#about">About</a><a href="#contact">Contact<svg class="icon"><use href="#ne"/></svg></a></nav>
  <div class="toptools">
   <button class="sound" aria-pressed="false" type="button" data-audio><span class="equal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
@@ -159,6 +160,22 @@
    </div>
   </div>
  </section>
+ <section id="garden" class="garden" aria-labelledby="particle-title">
+  <canvas id="dust" role="img" aria-label="Golden particles gathering into a tree"></canvas>
+  <div class="garden-bar wrap">
+   <h2 class="section-label tag" id="particle-title"><svg class="icon"><use href="#star"/></svg>Particle study</h2>
+   <div class="garden-actions">
+    <button id="replay" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.7 6"/></svg>Replay</button>
+    <button class="circle" id="still" aria-label="Pause animations"><svg class="icon"><use href="#pause"/></svg></button>
+   </div>
+  </div>
+  <div class="forms" role="group" aria-label="Shape the dust">
+   <button type="button" aria-pressed="true">Tree</button>
+   <button type="button" aria-pressed="false">Helix</button>
+   <button type="button" aria-pressed="false">Orbit</button>
+   <button type="button" aria-pressed="false">Bloom</button>
+  </div>
+ </section>
  <div class="process">
   <canvas class="weave" aria-hidden="true"></canvas>
  <section id="about" class="wrap section">
@@ -192,7 +209,10 @@
  <label for="note">Your message</label><textarea rows="5" maxlength="500" id="note"></textarea>
  <div class="actions"><a id="chat" class="pill" href="https://wa.me/923460645972" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon"><use href="#ne"/></svg></a><a id="email" class="pill" href="mailto:ahmedeafzal645@gmail.com">Email <svg class="icon"><use href="#ne"/></svg></a></div>
 </dialog>
-<audio id="score" src="./media/drift.mp3" preload="none" loop></audio>
+<button id="quiet" data-audio hidden aria-label="Pause music" class="circle">
+ <svg class="icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+</button>
+<audio id="score" src="./media/drift.mp3" preload="auto" loop></audio>
 <p id="status" role="status"></p>
 </body>
 </html>
