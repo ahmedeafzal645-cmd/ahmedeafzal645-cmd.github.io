@@ -2,69 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ahmed Afzal — Motion, web &amp; sound</title>
-<meta name="description" content="Ahmed Afzal is an independent motion designer and creative developer in Pakistan. Short video edits, animation, interactive websites and sound design.">
-<meta name="theme-color" content="#090909">
+<meta name="description" content="I make product videos, websites and music for independent businesses. Explore the interactive studio and ask for a free first sketch. Based in Pakistan.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://ahmedeafzal645-cmd.github.io/">
 <meta property="og:title" content="Ahmed Afzal — Motion, web &amp; sound">
-<meta property="og:description" content="Explore my interactive profile. Get in touch to discuss a video, animation or website.">
+<meta property="og:description" content="Turn the sculptures, mix the soundtrack and get a free sketch for your next project.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/media/cover.jpg">
+<meta property="og:url" content="https://ahmedeafzal645-cmd.github.io/">
+<meta property="og:image" content="https://ahmedeafzal645-cmd.github.io/media/studio.jpg">
+<meta property="og:image:alt" content="Ahmed Afzal, motion, web and sound. A sculpted loop of orange metal fins.">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./aa.svg" type="image/svg+xml">
 <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./site.css">
+<link rel="preload" href="./media/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="./site.css?v=27">
+<script type="module" src="./main.js?v=27"></script>
+<noscript><style>.sound,.herobase,.samples,.player,#menu,.studio,.copy{display:none!important}.services-grid{display:block} .detail{display:block}</style></noscript>
 </head>
 <body id="top">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"/></symbol>
+ <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9v16.2L20 12z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="star" viewBox="-50 -50 100 100"><path d="M0-49V49M49 0H-49M-34.65-34.65l69.3 69.3M-34.65 34.65l69.3-69.3" stroke-width="15" stroke-linecap="butt" /></symbol>
+</svg>
 <a class="skip" href="#services">Skip to services</a>
-<header class="wrap">
-<a class="monogram" href="#top" aria-label="Ahmed Afzal home"><img src="aa.svg" width="62" height="34" alt=""></a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<button class="sound" aria-label="Background music" aria-pressed="false" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+<header class="wrap topbar">
+ <a class="mark" href="#top" aria-label="Ahmed Afzal home"><img src="aa.svg" width="75" height="39" alt=""></a>
+ <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#studio">Playground</a><a href="#about">About</a><a href="#contact">Contact<svg class="icon"><use href="#ne"/></svg></a></nav>
+ <div class="toptools">
+  <button class="sound" aria-pressed="false" type="button" data-audio><span class="equal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+ </div>
 </header>
 <main>
-<section class="hero" aria-labelledby="name">
- <div class="nebula" aria-hidden="true"></div>
- <canvas id="field" aria-hidden="true"></canvas>
- <div class="intro wrap">
-  <h1 id="name"><span class="line"><b>Ahmed</b></span><span class="line"><b>Afzal<span>.</span></b></span></h1>
-  <p>Creative developer &amp; motion designer<br>working across web, film and sound.</p>
-  <a href="#contact" class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="#090909" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span>Get in touch</a>
- </div>
- <div class="art-control">
-  <span class="hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M6 10.7V8a6 6 0 0 1 12 0v8a6 6 0 0 1-12 0zM12 6v4" stroke-linecap="round"/></svg><em>Drag to explore</em></span>
-  <button id="shape" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="7" r="3.3"/><path d="M13.5 4h6v6h-6zM7 13l4.5 7h-9zM16.5 12.5l4.5 4.3-4.5 4.3-4.3-4.3z"/></svg>Change shape</button>
-  <button id="motion" aria-label="Pause animations" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.7v14H6.5zM14 5h3.7v14H14z"/></svg></button>
- </div>
-</section>
-<section class="wrap services" id="services">
- <h2>What I do<span>.</span></h2>
- <div class="split">
-  <div class="instrument" aria-hidden="true"><canvas id="sculpture"></canvas></div>
-  <div id="choices">
-   <article><h3><button aria-expanded="true" aria-controls="film"><small>01</small>Motion &amp; editing<i></i></button></h3>
-   <p id="film">I cut short videos for social feeds and animate products in 3D. A few clear photos are enough to start a sketch.</p></article>
-   <article><h3><button aria-expanded="false" aria-controls="web"><small>02</small>Web design<i></i></button></h3>
-   <p id="web" hidden>I design and build mobile-friendly pages with interactive details, from a product you can turn in your hand to a one-tap WhatsApp enquiry.</p></article>
-   <article><h3><button aria-expanded="false" aria-controls="audio"><small>03</small>Music &amp; sound<i></i></button></h3>
-   <p id="audio" hidden>I time cuts to music, clean up dialogue and add small sounds that make the action feel real. Turn on the sound above to hear this page move.</p></article>
+ <section class="hero wrap" aria-labelledby="name">
+  <div class="id-block">
+   <div class="available tag"><i></i>Available for work</div>
+   <h1 id="name"><span>Ahmed</span> <span>Afzal<b>.</b></span></h1>
   </div>
- </div>
-</section>
-<section class="wrap bio" id="about"><h2>About me<span>.</span></h2><div>
-<p>I’m Ahmed Afzal, an independent designer and developer based in Pakistan.</p>
-<p>I like to start with a question. What should someone notice in the first three seconds? That answer guides everything from the opening shot to the first screen of a website.</p>
-<p>Send a photo, a clip or a link and tell me who you want to reach. I’ll sketch a direction for free so you can decide if it fits.</p>
-</div></section>
+  <div class="art">
+   <img src="media/hero.webp" class="still" fetchpriority="high" alt="" width="1000" height="1000">
+   <canvas id="field" aria-hidden="true"></canvas>
+  </div>
+  <div class="pitch">
+   <p>Independent motion designer &amp;<br>creative developer in Pakistan.</p>
+   <a class="pill" href="#contact" data-brief="0">Get a free sketch<svg class="icon"><use href="#ne"/></svg></a>
+  </div>
+  <div class="herobase">
+   <a href="#services" class="scroll tag"><svg class="icon down"><use href="#arrow"/></svg>Scroll to explore</a>
+   <div class="art-tools">
+    <div class="art-name tag" aria-live="polite"><span id="number">01</span><span class="slash">/</span>03 <span id="form">Helix</span></div>
+    <span class="hint" hidden><svg class="icon" viewBox="0 0 28 24"><path d="m4 9-3 3 3 3m20-6 3 3-3 3M9 9V7a5 5 0 0 1 10 0v10a5 5 0 0 1-10 0zM14 6v3"/></svg>Drag to rotate</span>
+    <div class="art-buttons">
+     <button class="circle" id="prev" aria-label="Previous sculpture"><svg class="icon left"><use href="#arrow"/></svg></button>
+     <button class="circle" id="next" aria-label="Next sculpture"><svg class="icon"><use href="#arrow"/></svg></button>
+     <button class="circle" id="motion" aria-label="Pause animations"><svg class="icon"><use href="#pause"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="services" class="paper">
+  <div class="wrap section">
+   <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Services</div>
+   <div class="headline"><h2>What I do<span>.</span></h2><p>Try your name in motion or choose another service to explore.</p></div>
+   <div class="services-grid">
+    <figure class="samples">
+     <div class="sample-frame"><canvas id="sample" role="img" aria-label="Kinetic motion study"></canvas></div>
+     <figcaption class="tag"><span id="study">01 / Kinetic type</span><span id="study-hint">Move your pointer</span></figcaption>
+     <div id="edit-type">
+      <label for="custom"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20l4-1L21 6l-3-3L5 16zM15 6l3 3"/></svg></label>
+      <input type="text" id="custom" placeholder="Type your brand name" aria-label="Animate your brand name" autocomplete="off" maxlength="16" spellcheck="false" enterkeyhint="done">
+      <div class="swatches" role="group" aria-label="Animation colour">
+       <button data-color="#ff5426" style="--chip:#ff5426" aria-label="Orange" aria-pressed="true"></button>
+       <button data-color="#b6a1ff" style="--chip:#b6a1ff" aria-label="Lilac" aria-pressed="false"></button>
+       <button data-color="#ccf148" style="--chip:#ccf148" aria-label="Lime" aria-pressed="false"></button>
+      </div>
+     </div>
+    </figure>
+    <div class="accord">
+     <article>
+      <h3><button aria-expanded="true" aria-controls="video"><small>01</small>Motion &amp; editing<i></i></button></h3>
+      <div id="video" class="detail">
+       <p>Send a handful of clips. I’ll cut a vertical Reel around one moment, from a close-up of the product to the final order prompt.</p>
+       <dl><div><dt>One 15-second edit</dt><dd>PKR 1,500</dd></div><div><dt>Two distinct cuts</dt><dd>PKR 3,000</dd></div></dl>
+       <a href="#contact" data-brief="0">Sketch my opening shot <svg class="icon"><use href="#ne"/></svg></a>
+      </div>
+     </article>
+     <article>
+      <h3><button aria-expanded="false" aria-controls="web"><small>02</small>Web design<i></i></button></h3>
+      <div id="web" class="detail">
+       <p>I’ll turn your photos, prices and order details into a mobile page that lets a customer choose an item and ask about it on WhatsApp.</p>
+       <dl><div><dt>Single-page design</dt><dd>PKR 1,500</dd></div><div><dt>Working page files</dt><dd>PKR 3,000</dd></div></dl>
+       <a href="#contact" data-brief="1">Sketch my first screen <svg class="icon"><use href="#ne"/></svg></a>
+      </div>
+     </article>
+     <article>
+      <h3><button aria-expanded="false" aria-controls="sound"><small>03</small>Music &amp; sound<i></i></button></h3>
+      <div id="sound" class="detail">
+       <p>A soft click as the box opens. A beat that lands on the reveal. I make original music, edit dialogue and build sound around the movement in your video.</p>
+       <p>Send the running time and a few words about the mood for a custom quote.</p>
+       <a href="#studio">Mix the soundtrack <svg class="icon down"><use href="#arrow"/></svg></a>
+      </div>
+     </article>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="studio" class="studio" aria-labelledby="stitle">
+  <div class="section wrap studio-top">
+   <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Playground</div>
+   <div class="headline"><h2 id="stitle">Mix the light<span>.</span></h2><p>Play the track and switch between three worlds. Move the sliders to change what you see and hear.</p></div>
+  </div>
+  <div class="player">
+   <div class="cinema">
+    <canvas id="horizon" aria-hidden="true"></canvas>
+    <div class="film-bar tag"><div class="scenes">
+      <button id="prior" class="circle" aria-label="Previous scene"><svg class="icon left"><use href="#arrow"/></svg></button>
+      <span id="world" aria-live="polite"><i></i>01 / Eclipse</span>
+      <button id="following" class="circle" aria-label="Next scene"><svg class="icon"><use href="#arrow"/></svg></button>
+     </div>
+     <div class="scene-tools">
+      <button id="freeze" class="circle" aria-label="Pause animations"><svg class="icon"><use href="#pause"/></svg></button>
+      <button id="expand" class="circle" aria-label="Expand visual" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+     </div>
+    </div>
+    <div class="transport">
+     <button class="circle" id="listen" aria-label="Play Drift" aria-pressed="false" data-audio><svg class="icon"><use href="#play"/></svg></button>
+     <div class="track"><strong>Drift</strong><span>Ahmed Afzal</span></div>
+     <div class="timeline"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="32" step=".05" value="0" aria-label="Seek in Drift"></div>
+     <span class="time tag"><span id="elapsed">0:00</span> / 0:32</span>
+    </div>
+   </div>
+   <div class="mix wrap">
+    <label>Bass <output for="bass">0 dB</output><input id="bass" type="range" min="-12" max="12" step="1" value="0"></label>
+    <label>Tone <output for="tone">100%</output><input id="tone" type="range" min="0" max="100" value="100"></label>
+    <label>Echo <output for="echo">0%</output><input id="echo" type="range" min="0" max="100" value="0"></label>
+    <button id="reset"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 5v6h6"/></svg>Reset mix</button>
+   </div>
+  </div>
+ </section>
+ <section id="about" class="wrap section">
+  <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>About me</div>
+  <div class="bio"><h2>I’m Ahmed<span>.</span></h2><p>I work with small businesses in Pakistan. My favourite place to start is the part of your work people rarely see. A press coming down on a box. The first stitch in a shirt. That’s often the shot that makes someone stop scrolling.</p></div>
+  <div class="steps">
+   <article><div class="diagram"><svg viewBox="0 0 92 76" id="sheets"></svg></div><h3>Send what you have.</h3><p>A link, phone clip or product photo is enough. Tell me what you want someone to do next.</p></article>
+   <article><div class="diagram"><svg viewBox="0 0 92 76" id="lines"></svg></div><h3>See a free sketch.</h3><p>I’ll sketch the first shot or screen. You can decide whether the direction feels right before booking.</p></article>
+   <article><div class="diagram"><svg viewBox="0 0 92 76" id="loop"></svg></div><h3>Agree on the details.</h3><p>We’ll confirm the price, timing and files you’ll get before I start the full piece.</p></article>
+  </div>
+ </section>
 </main>
-<footer id="contact" class="wrap">
- <div class="end"><h2>Let’s talk<span>.</span></h2><svg class="pinwheel" viewBox="-100 -100 200 200" aria-hidden="true"><g id="petals"></g></svg></div>
- <div class="contact-items">
- <a href="mailto:ahmedeafzal645@gmail.com"><span>Email ↗</span>ahmedeafzal645@gmail.com</a>
- <a href="https://wa.me/923460645972" target="_blank" rel="noopener noreferrer"><span>WhatsApp ↗</span>+92 346 0645972</a>
+<footer id="contact">
+ <div class="wrap">
+  <div class="section-label tag"><svg class="icon"><use href="#star"/></svg>Contact</div>
+  <div class="contact-lead"><h2>Let’s make<br>something.</h2><a href="https://wa.me/923460645972" class="round-start" data-brief="0" aria-label="Start a project"><svg class="icon"><use href="#ne"/></svg></a></div>
+  <div class="channels">
+   <div><span class="tag">Email</span><a href="mailto:ahmedeafzal645@gmail.com">ahmedeafzal645@gmail.com</a><button class="copy" aria-label="Copy email address"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+   <div><span class="tag">WhatsApp</span><a href="https://wa.me/923460645972" target="_blank" rel="noopener noreferrer">+92 346 0645972 <svg class="icon"><use href="#ne"/></svg></a></div>
+  </div>
+  <div class="foot"><span>© 2026 Ahmed Afzal</span><a href="#top">Back to top <svg class="icon up"><use href="#arrow"/></svg></a></div>
  </div>
- <div class="foot"><small>© 2026 Ahmed Afzal</small><a href="#top">Back to top ↑</a></div>
 </footer>
-<audio id="score" src="media/drift.mp3" preload="none" loop></audio>
+<dialog id="brief" aria-labelledby="ask">
+ <button id="close" class="circle" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button>
+ <h2 id="ask">Start a project<span>.</span></h2>
+ <p>Choose a starting point. You can edit the message and attach photos in WhatsApp or email.</p>
+ <div class="topics" role="group" aria-label="Choose a service"><button>Video</button><button>Website</button><button>Sound</button></div>
+ <label for="note">Your message</label><textarea rows="5" maxlength="500" id="note"></textarea>
+ <div class="actions"><a id="chat" class="pill" href="https://wa.me/923460645972" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon"><use href="#ne"/></svg></a><a id="email" class="pill" href="mailto:ahmedeafzal645@gmail.com">Email <svg class="icon"><use href="#ne"/></svg></a></div>
+</dialog>
+<audio id="score" src="./media/drift.mp3" preload="none" loop></audio>
 <p id="status" role="status"></p>
-<script src="main.js" defer></script><script type="module" src="swarm.js"></script>
-</body></html>
+</body>
+</html>
